@@ -1,7 +1,11 @@
 /**
  * Build styles
  */
+import colorAlpha from 'color-alpha';
 import './annotation.css';
+
+/** Highlight opacity so dark class colors (e.g. interview) stay readable with black text */
+const HIGHLIGHT_BACKGROUND_ALPHA = 0.35;
 
 export function whitespaceCharactersToHTML(str = '') {
   return str
@@ -340,7 +344,7 @@ class Annotation {
      */
     const tag = document.createElement(this.currentLabel.tag);
     if (this._CSS.backgroundColor) {
-      tag.style.backgroundColor = this._CSS.backgroundColor
+      tag.style.backgroundColor = colorAlpha(this._CSS.backgroundColor, HIGHLIGHT_BACKGROUND_ALPHA);
     }
 
     /**
