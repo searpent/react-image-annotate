@@ -1,10 +1,16 @@
 .page-selector {
   height: 100vh;
-  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
   transition: width .5s;
 }
 
-.page-selector--opened {}
+/* Opened metadata thumbnails are 320px; keep the strip wide enough once .pages scrolls on its own. */
+.page-selector--opened {
+  min-width: 352px;
+}
 
 .pages {
   list-style: none;
@@ -14,11 +20,16 @@
   width: 100%;
   box-sizing: border-box;
   padding: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .ps-page-thumbnail {
   height: 140px;
   width: 100px;
+  flex-shrink: 0;
   margin-bottom: 1rem;
   border-radius: 8px !important;
   overflow: hidden;
@@ -95,13 +106,13 @@
 }
 
 .top-buttons {
-  background: linear-gradient(#8898aa, rgba(255, 255, 255, 0));
-  position: sticky;
-  top: 0;
+  background: linear-gradient(#8898aa, #ffffff);
+  position: relative;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   z-index: 100;
 }
 
