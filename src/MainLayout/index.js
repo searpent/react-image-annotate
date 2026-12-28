@@ -38,6 +38,7 @@ import Editor from "../Editor"
 import regionsToBlocks from '../utils/regions-to-blocks';
 import PageSelector from "../PageSelector"
 import regionsGroups from '../utils/regions-groups';
+import { stableGroupId } from '../utils/article-group-id';
 import RightSidebarItemsWrapper from './RightSidebarItemsWrapper';
 import Locker from '../Locker';
 import { reacalcActionsEnum } from "../utils/saveable-actions-enum";
@@ -601,7 +602,7 @@ return (
             {
               (showEditor && !isSelectedImageLocked) && (
                 <EditorWrapper id="editor-wrapper">
-                  <Editor id="editor" blocks={blocks} imageIndex={state.selectedImage} key={`${state.selectedImage}#${selectedGroupId}`} selectedFrame={selectedFrame} onChange={handleEditorChange} />
+                  <Editor id="editor" blocks={blocks} imageIndex={state.selectedImage} key={`${state.selectedImage}#${stableGroupId(selectedGroupId)}`} selectedFrame={selectedFrame} onChange={handleEditorChange} />
                 </EditorWrapper>
               )
             }

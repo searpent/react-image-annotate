@@ -8,6 +8,7 @@ import { createTheme, ThemeProvider } from "@mui/material/styles"
 import { grey } from "@mui/material/colors"
 import Autocomplete from "@mui/material/Autocomplete"
 import Popper from "@mui/material/Popper"
+import { stableGroupId } from "../utils/article-group-id"
 
 const getOptionValue = opt => (opt && typeof opt === "object" ? `${opt.value ?? ""}` : `${opt ?? ""}`)
 const getOptionText = opt => (opt && typeof opt === "object" && opt.label ? opt.label : getOptionValue(opt))
@@ -140,7 +141,8 @@ const MetadataList = ({ title, metadata, imageIndex, onMetadataChange, metadataC
     <h2>{title}</h2>
     {
       metadata && metadata.map(({ key, value, metadataId }) => (
-        <MetadataItem key={`${groupId}-${key}`} name={key} value={value} imageIndex={imageIndex} metadataId={metadataId} groupId={groupId} onChange={onMetadataChange} metadataConfig={metadataConfigs.find(i => i.key === key)} />
+        // stable key: groupId changes with articleType and a remount would drop focus while typing
+        <MetadataItem key={`${stableGroupId(groupId)}-${key}`} name={key} value={value} imageIndex={imageIndex} metadataId={metadataId} groupId={groupId} onChange={onMetadataChange} metadataConfig={metadataConfigs.find(i => i.key === key)} />
       ))
     }
   </div>
@@ -188,7 +190,7 @@ export const MetadataEditorSidebarBox = ({ state, onMetadataChange }) => {
         }}>
           {
             articleMetadata.length > 0 && (
-              <MetadataList key={`article-${selectedGroupId}`} title="Article" metadata={articleMetadata} imageIndex={state.selectedImage} groupId={selectedGroupId} onMetadataChange={onMetadataChange} metadataConfigs={metadataConfigs.filter(mfc => mfc.level === 'photo_metadata-engine')} />
+              <MetadataList key={`article-${stableGroupId(selectedGroupId)}`} title="Article" metadata={articleMetadata} imageIndex={state.selectedImage} groupId={selectedGroupId} onMetadataChange={onMetadataChange} metadataConfigs={metadataConfigs.filter(mfc => mfc.level === 'photo_metadata-engine')} />
             )
           }
           {

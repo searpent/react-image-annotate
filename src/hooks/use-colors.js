@@ -1,4 +1,5 @@
 import { useSettings } from "../SettingsProvider"
+import { stableGroupId } from "../utils/article-group-id"
 
 const DEFAULT_GROUP_COLOR = "#32CD32";
 
@@ -79,7 +80,7 @@ const useColors = () => {
 
   const groupColor = (idx) => {
     if (isNaN(idx)) {
-      return groupColors[stringToNumber(idx) % groupColors.length] || DEFAULT_GROUP_COLOR
+      return groupColors[stringToNumber(stableGroupId(idx)) % groupColors.length] || DEFAULT_GROUP_COLOR
     } else {
       return groupColors[idx % groupColors.length] || DEFAULT_GROUP_COLOR
     }

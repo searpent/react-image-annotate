@@ -15,6 +15,7 @@ import getLandmarksWithTransform from "../../utils/get-landmarks-with-transform"
 import setInLocalStorage from "../../utils/set-in-local-storage"
 import onlyUnique from "../../utils/filter-only-unique"
 import nextGroupId from "../../utils/next-group-id"
+import { renameGroup, withArticleType } from "../../utils/article-group-id"
 import defaultLockedUntil from "../../utils/default-locked-until"
 
 const getRandomId = () => Math.random().toString().split(".")[1]
@@ -1113,7 +1114,7 @@ export default (state: MainLayoutState, action: Action) => {
           }
           articleMetadata[toBeUpdatedMetadataIdx].value = value
           state = addSaveableAction(state, "UPDATE_METADATA")
-          return setIn(
+          state = setIn(
             state,
             ["images", imageIndex, "regions", articleMetadataRegionIdx],
             {
@@ -1121,6 +1122,9 @@ export default (state: MainLayoutState, action: Action) => {
               text: JSON.stringify(articleMetadata)
             }
           )
+          return name === "articleType"
+            ? renameGroup(state, imageIndex, groupId, withArticleType(groupId, value))
+            : state
         }
 
         // update metadata of image
